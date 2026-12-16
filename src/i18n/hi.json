@@ -2,6 +2,10 @@
   "app.title": "GOTY Atlas - सभी गेम पुरस्कार, विजेता और नामांकन",
   "brand.explorer": "एक्सप्लोरर",
   "lang.label": "भाषा",
+  "theme.label": "थीम",
+  "theme.system": "सिस्टम",
+  "theme.light": "हल्की",
+  "theme.dark": "गहरी",
 
   "nav.menu": "मुख्य मेनू",
   "nav.back": "मुख्य मेनू पर लौटें",

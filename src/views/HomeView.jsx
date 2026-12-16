@@ -26,7 +26,7 @@ export default function HomeView({ onOpen }) {
           return (
             <motion.button
               key={s.id}
-              className="home-card"
+              className={`home-card${cover ? ' covered' : ''}`}
               data-card={s.id}
               data-show={s.id}
               onClick={() => onOpen(s.id)}

@@ -2,6 +2,10 @@
   "app.title": "GOTY Atlas - every game award, winners and nominees",
   "brand.explorer": "Explorer",
   "lang.label": "Language",
+  "theme.label": "Theme",
+  "theme.system": "System",
+  "theme.light": "Light",
+  "theme.dark": "Dark",
 
   "nav.menu": "Main menu",
   "nav.back": "Back to the main menu",

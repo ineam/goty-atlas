@@ -8,6 +8,7 @@ import CompareView from './views/CompareView.jsx'
 import HomeView from './views/HomeView.jsx'
 import GameModal from './components/GameModal.jsx'
 import LangSwitch from './components/LangSwitch.jsx'
+import ThemeSwitch from './components/ThemeSwitch.jsx'
 import { SHOWS } from './lib/shows.js'
 import { buildShow } from './lib/data.js'
 import { useI18n } from './i18n/index.jsx'
@@ -89,6 +90,7 @@ export default function App() {
             />
           )}
           <LangSwitch />
+          <ThemeSwitch />
         </div>
       </header>
 

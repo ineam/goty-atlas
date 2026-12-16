@@ -50,6 +50,7 @@ GOTY Atlas puts **The Game Awards**, the **Golden Joystick Awards**, the **GDC A
 | 🎨 **Per-show themes** | Gold, red, teal and blue, so you always know where you are. |
 | 🖼️ **99% covers** | Wikipedia first, then Steam, Wikidata, and the iTunes API as fallbacks. |
 | 🌍 **5 languages** | English, العربية (right-to-left), Español, 中文, हिन्दी — detected from your browser on the first visit and remembered afterwards; switch any time in the header or open `?lang=ar`. |
+| 🌗 **Light & dark** | Follows your system by default; the ☀️/🌙/🖥️ button in the header cycles light, dark and system, and your choice is remembered. Both palettes pass WCAG AA contrast, checked in CI (`npm run a11y:contrast`). |
 | 📱 **Responsive** | Works from a phone to a wide monitor. |
 
 ## 🖼️ Screenshots
@@ -70,6 +71,13 @@ GOTY Atlas puts **The Game Awards**, the **Golden Joystick Awards**, the **GDC A
 </table>
 
 <div align="center"><img src="docs/screenshots/mobile.jpg" alt="Mobile view" width="240" /><br /><sub>Mobile</sub></div>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/home-light.jpg" alt="Light theme: main menu" /><br /><sub><b>Light theme</b>: main menu</sub></td>
+    <td width="50%"><img src="docs/screenshots/compare-light.jpg" alt="Light theme: Compare" /><br /><sub><b>Light theme</b>: Compare</sub></td>
+  </tr>
+</table>
 
 ## 📚 What's inside
 
@@ -146,7 +154,7 @@ goty-atlas/
 - [x] Main menu and per-show themes
 - [x] GitHub Pages deployment
 - [x] 🌍 Translations: Arabic (RTL), Spanish, Mandarin and Hindi
-- [ ] 🌗 Light / dark mode switch
+- [x] 🌗 Light / dark mode switch
 - [ ] More shows: BAFTA Games, D.I.C.E., Japan Game Awards
 - [ ] Shareable deep links to a game or a ceremony
 - [ ] Older Golden Joystick nominee lists (pre-2012)
