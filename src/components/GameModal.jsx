@@ -1,9 +1,9 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import Cover from './Cover.jsx'
-import { gameById, groupColor, groupLabels } from '../lib/data.js'
+import { groupColor, groupLabels } from '../lib/data.js'
 
-export default function GameModal({ gameId, onClose, onYear }) {
-  const g = gameId ? gameById.get(gameId) : null
+export default function GameModal({ show, gameId, onClose, onYear }) {
+  const g = gameId ? show.gameById.get(gameId) : null
   const byYear = g
     ? [...g.entries].sort((a, b) => a.year - b.year || Number(b.won) - Number(a.won)).reduce((acc, e) => {
         ;(acc[e.year] ||= []).push(e)
@@ -27,11 +27,11 @@ export default function GameModal({ gameId, onClose, onYear }) {
             <div className="modal-head">
               <Cover title={g.title} src={g.cover} className="modal-cover" />
               <div>
-                <p className="eyebrow">{g.firstYear === g.lastYear ? g.firstYear : `${g.firstYear} – ${g.lastYear}`}</p>
+                <p className="eyebrow">{show.short} · {g.firstYear === g.lastYear ? g.firstYear : `${g.firstYear} – ${g.lastYear}`}</p>
                 <h2>{g.title}</h2>
                 <div className="badges">
                   <span className="badge gold">🏆 {g.wins} {g.wins === 1 ? 'win' : 'wins'}</span>
-                  <span className="badge">★ {g.noms} {g.noms === 1 ? 'nomination' : 'nominations'}</span>
+                  {show.hasNominees && <span className="badge">★ {g.noms} {g.noms === 1 ? 'nomination' : 'nominations'}</span>}
                 </div>
               </div>
             </div>

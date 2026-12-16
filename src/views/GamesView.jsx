@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import Cover from '../components/Cover.jsx'
-import { games } from '../lib/data.js'
 
 const SORTS = {
   wins: ['Most wins', (a, b) => b.wins - a.wins || b.noms - a.noms || a.title.localeCompare(b.title)],
@@ -11,36 +10,38 @@ const SORTS = {
   az: ['A → Z', (a, b) => a.title.localeCompare(b.title)],
 }
 
-export default function GamesView({ query, setQuery, openGame }) {
+export default function GamesView({ show, query, setQuery, openGame }) {
   const [sort, setSort] = useState('wins')
   const [onlyWinners, setOnlyWinners] = useState(false)
   const [limit, setLimit] = useState(60)
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return games
+    return show.games
       .filter((g) => (!q || g.title.toLowerCase().includes(q)) && (!onlyWinners || g.wins > 0))
       .sort(SORTS[sort][1])
-  }, [query, sort, onlyWinners])
+  }, [show, query, sort, onlyWinners])
 
   return (
     <div>
       <div className="toolbar">
-        <input className="search" placeholder="Search among all nominated games…" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(60) }} autoFocus />
+        <input className="search" placeholder="Search among all games…" value={query} onChange={(e) => { setQuery(e.target.value); setLimit(60) }} autoFocus />
         <select value={sort} onChange={(e) => setSort(e.target.value)}>
           {Object.entries(SORTS).map(([k, [label]]) => <option key={k} value={k}>{label}</option>)}
         </select>
-        <label className="switch">
-          <input type="checkbox" checked={onlyWinners} onChange={(e) => setOnlyWinners(e.target.checked)} />
-          <span /> Winners only
-        </label>
+        {show.hasNominees && (
+          <label className="switch">
+            <input type="checkbox" checked={onlyWinners} onChange={(e) => setOnlyWinners(e.target.checked)} />
+            <span /> Winners only
+          </label>
+        )}
         <span className="muted">{list.length} games</span>
       </div>
 
       <div className="poster-grid">
         {list.slice(0, limit).map((g, i) => (
           <motion.button
-            key={g.id}
+            key={show.id + g.id}
             className="poster"
             onClick={() => openGame(g.id)}
             initial={{ opacity: 0, scale: 0.94 }}
@@ -51,7 +52,7 @@ export default function GamesView({ query, setQuery, openGame }) {
             <Cover title={g.title} src={g.cover} />
             <div className="poster-badges">
               {g.wins > 0 && <span className="badge gold">🏆 {g.wins}</span>}
-              <span className="badge">★ {g.noms}</span>
+              {show.hasNominees && <span className="badge">★ {g.noms}</span>}
             </div>
             <div className="poster-title">{g.title}</div>
           </motion.button>
