@@ -176,6 +176,8 @@ export function parseWinnerTable(text) {
 }
 
 export async function finalize(showId, years, meta = {}) {
+  const stripDev = (t) => t.replace(/\s*\((?![^)]*(?:season|remaster|remake|edition|part|episode|\bvr\b|mobile|\bpc\b|\d))[^)]+\)\s*$/i, '')
+  for (const y of years) for (const c of y.categories) for (const it of [c.winner, ...c.nominees]) it.title = stripDev(it.title)
   const entries = new Map()
   const all = years.flatMap((y) => y.categories.flatMap((c) => [c.winner, ...c.nominees]))
   for (const it of all) {

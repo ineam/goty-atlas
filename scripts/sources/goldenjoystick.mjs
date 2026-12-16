@@ -12,8 +12,8 @@ export default async function goldenJoystick() {
 
   // Game of the Year by year, from the summary table
   const gotyByYear = new Map()
-  const winnersAt = main.indexOf('== Winners')
-  const winnersTable = main.slice(winnersAt, idx[0][1])
+  const gotyPage = (await getWikitext('Golden Joystick Award for Game of the Year')) || ''
+  const winnersTable = gotyPage.slice(gotyPage.indexOf('{|'))
   for (const row of winnersTable.split(/\n\|-/)) {
     const lines = row.split('\n').filter((l) => /^[|!]/.test(l))
     const head = lines.find((l) => l.startsWith('!') && /\d{4}/.test(l))

@@ -4,6 +4,7 @@ import YearsView from './views/YearsView.jsx'
 import CategoriesView from './views/CategoriesView.jsx'
 import GamesView from './views/GamesView.jsx'
 import LeaderboardView from './views/LeaderboardView.jsx'
+import CompareView from './views/CompareView.jsx'
 import GameModal from './components/GameModal.jsx'
 import { SHOWS } from './lib/shows.js'
 import { buildShow } from './lib/data.js'
@@ -13,6 +14,7 @@ const TABS = [
   ['cats', '🏷  Categories'],
   ['games', '🎮  Games'],
   ['board', '📊  Leaderboard'],
+  ['compare', '🔀  Compare'],
 ]
 
 export default function App() {
@@ -34,6 +36,12 @@ export default function App() {
     setShowId(id)
     setYear(next.years[next.years.length - 1].year)
     setGameId(null)
+  }
+  const jump = (id, gameId) => {
+    const next = buildShow(SHOWS.find((x) => x.id === id))
+    setShowId(id)
+    setYear(next.years[next.years.length - 1].year)
+    setGameId(gameId)
   }
   const openYear = (y) => { setYear(y); setTab('years'); setGameId(null); window.scrollTo({ top: 0, behavior: 'smooth' }) }
   const first = show.years[0].year
@@ -91,6 +99,7 @@ export default function App() {
         {tab === 'cats' && <CategoriesView show={show} openGame={setGameId} openYear={openYear} />}
         {tab === 'games' && <GamesView show={show} query={query} setQuery={setQuery} openGame={setGameId} />}
         {tab === 'board' && <LeaderboardView show={show} openGame={setGameId} openYear={openYear} />}
+        {tab === 'compare' && <CompareView onJump={jump} onYear={openYear} />}
       </main>
 
       <footer>Data: Wikipedia &amp; official award sites · Cover art: Wikipedia / Wikimedia Commons · Unofficial fan project</footer>
