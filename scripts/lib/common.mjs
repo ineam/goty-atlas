@@ -21,14 +21,21 @@ export const slugKey = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
 
 /** Stable game identity across shows/sources (title-based). */
 const ROMAN = { ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8', ix: '9', x: '10', xi: '11', xii: '12', xiii: '13', xiv: '14', xv: '15', xvi: '16' }
-export const gameId = (title) =>
-  slugKey(title.replace(/[™®©]/g, ''))
+// same game, different titles across shows (id → canonical id)
+export const ID_ALIASES = {
+  'helldivers-ii': 'helldivers-2',
+  'fall-guys-ultimate-knockout': 'fall-guys',
+  'schedule-one': 'schedule-i',
+}
+export const gameId = (title) => {
+  const id = slugKey(title.replace(/[™®©]/g, ''))
     .split(' ')
     .map((w, i) => (i > 0 && ROMAN[w] ? ROMAN[w] : w))
     .join(' ')
     .replace(/^the /, '')
     .replace(/ /g, '-')
-    .replace(/^helldivers-ii$/, 'helldivers-2')
+  return ID_ALIASES[id] ?? id
+}
 
 export const stripMarkup = (s) =>
   s

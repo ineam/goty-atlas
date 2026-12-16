@@ -9,6 +9,10 @@ const OVERRIDES = {
 const FORCED = {
   'witcher-3-wild-hunt': 'https://cdn.akamai.steamstatic.com/steam/apps/292030/library_600x900.jpg',
   'witcher-3-wild-hunt-remastered': 'https://cdn.akamai.steamstatic.com/steam/apps/292030/library_600x900.jpg',
+  'fall-guys': 'https://cdn.akamai.steamstatic.com/steam/apps/1097150/library_600x900.jpg',
+  'disco-elysium': 'https://cdn.akamai.steamstatic.com/steam/apps/632470/library_600x900.jpg',
+  'schedule-i': 'https://cdn.akamai.steamstatic.com/steam/apps/3164500/library_600x900.jpg',
+  'sonic-the-hedgehog-2': 'https://cdn.akamai.steamstatic.com/steam/apps/71163/library_600x900.jpg',
 }
 
 const items = function* (d) {
