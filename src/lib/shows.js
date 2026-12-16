@@ -1,5 +1,6 @@
 import tga from '../data/tga.json'
 import goldenjoystick from '../data/goldenjoystick.json'
+import gdc from '../data/gdc.json'
 
 export const SHOWS = [
   {
@@ -17,5 +18,13 @@ export const SHOWS = [
     icon: '🕹️',
     tagline: 'fan-voted since 1983',
     data: goldenjoystick,
+  },
+  {
+    id: 'gdc',
+    name: 'Game Developers Choice Awards',
+    short: 'GDC Awards',
+    icon: '🛠️',
+    tagline: 'voted by developers, for developers',
+    data: gdc,
   },
 ]

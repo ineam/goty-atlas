@@ -48,9 +48,13 @@ export async function getWikitext(title, depth = 0) {
 }
 
 /** Parses a list item line ("* ''[[Game]]'' – dev") into {title, wiki} */
-export function parseItem(line) {
+export function parseItem(line, { linkTitle = false } = {}) {
   const raw = line.replace(/^\*+/, '').trim()
-  const link = raw.match(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]/)
+  const link = raw.match(/\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]/)
+  if (linkTitle && link) {
+    const t = cleanTitle(stripMarkup(link[2] ?? link[1]).replace(/\s*\((?:video game|computer game|\d{4} video game)\)\s*$/i, ''))
+    return { title: t, wiki: link[1].trim() }
+  }
   const title = cleanTitle(stripMarkup(raw).split(/\s+[–—]\s+/)[0].trim())
   return { title, wiki: link ? link[1].trim() : null }
 }
@@ -110,7 +114,7 @@ export function parseHeadedBullets(text) {
     }
     if (/^==[^=]/.test(l)) cur = null
     if (!cur || !/^\*/.test(l)) continue
-    const it = parseItem(l)
+    const it = parseItem(l, { linkTitle: true })
     if (!it.title) continue
     it.winner = /^\*(?!\*)/.test(l)
     cur.items.push(it)

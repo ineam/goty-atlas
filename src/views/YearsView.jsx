@@ -75,7 +75,7 @@ export default function YearsView({ show, year, setYear, openGame }) {
       <div className="cat-grid">
         {cats.map((c, i) => (
           <motion.article
-            key={show.id + y.year + c.name}
+            key={show.id + y.year + c.name + i}
             className="cat-card"
             style={{ '--c': groupColor(c.group) }}
             initial={{ opacity: 0, y: 18 }}
