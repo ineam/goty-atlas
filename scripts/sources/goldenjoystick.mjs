@@ -56,5 +56,7 @@ export default async function goldenJoystick() {
     }
     console.log(`[goldenjoystick] ${y.year}: ${y.categories.length} categories`)
   }
-  return { years: years.filter((y) => y.categories.length), meta: { winnersOnlyYears: true } }
+  const out = years.filter((y) => y.categories.length)
+  await (await import('./gj-nominees.mjs')).enrichGoldenJoystick(out)
+  return { years: out, meta: { winnersOnlyYears: true } }
 }

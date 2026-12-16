@@ -35,6 +35,7 @@ export async function pool(items, size, fn) {
 export async function searchTitle(title) {
   if (title in cache.search) return cache.search[title]
   const j = await api({ action: 'query', list: 'search', srsearch: title + ' video game', srlimit: '3', srnamespace: '0' })
+  if (!j) return null
   const first = slugKey(title).split(' ').filter((w) => w.length > 2)[0]
   let found = null
   for (const p of j?.query?.search || []) {

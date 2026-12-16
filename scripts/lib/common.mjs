@@ -10,7 +10,7 @@ export const SKIP = new RegExp(
     'performance', 'performer', 'actor', 'actress', 'creator', 'streamer', 'personality', 'athlete', '\\bplayer\\b(?!.s voice)',
     'coach', 'team', 'host', 'event', 'moment', 'trending', 'icon', 'citizen', 'developer of the year', 'studio of the year',
     'publisher', 'student', 'hardware', 'company', 'magazine', 'website', 'lifetime', 'contribution', 'ambassador',
-    'pioneer', 'breakthrough', 'newcomer', 'person', 'outstanding', 'special', 'maverick', 'ceremony',
+    'pioneer', 'breakthrough', 'newcomer', 'person', 'special', 'best developer', 'maverick', 'ceremony',
     'software house', 'retailer', 'writer', 'pages', 'scoop', 'character', '^(hero|villain) of', 'youtube', 'trailer',
     '^best ad$', 'innovation of the year', 'rising star', 'comeback',
   ].join('|'),
@@ -18,6 +18,17 @@ export const SKIP = new RegExp(
 )
 
 export const slugKey = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+
+/** Stable game identity across shows/sources (title-based). */
+const ROMAN = { ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8', ix: '9', x: '10', xi: '11', xii: '12', xiii: '13', xiv: '14', xv: '15', xvi: '16' }
+export const gameId = (title) =>
+  slugKey(title.replace(/[™®©]/g, ''))
+    .split(' ')
+    .map((w, i) => (i > 0 && ROMAN[w] ? ROMAN[w] : w))
+    .join(' ')
+    .replace(/^the /, '')
+    .replace(/ /g, '-')
+    .replace(/^helldivers-ii$/, 'helldivers-2')
 
 export const stripMarkup = (s) =>
   s
@@ -177,7 +188,7 @@ export async function finalize(showId, years, meta = {}) {
   const unlinked = [...entries.values()].filter((e) => !e.wiki)
   console.log(`[${showId}] searching article titles for`, unlinked.length)
   let done = 0
-  await pool(unlinked, 4, async (e) => {
+  await pool(unlinked, 2, async (e) => {
     e.resolved = await searchTitle(e.title)
     if (++done % 25 === 0) process.stdout.write('\r  search ' + done + '/' + unlinked.length)
   })
@@ -196,7 +207,7 @@ export async function finalize(showId, years, meta = {}) {
     for (const c of y.categories) {
       for (const it of [c.winner, ...c.nominees]) {
         it.cover = covers.get(it.key) || null
-        it.id = slugKey(it.title).replace(/ /g, '-').replace(/^helldivers-ii$/, 'helldivers-2')
+        it.id = gameId(it.title)
         delete it.key
         delete it.wiki
       }
