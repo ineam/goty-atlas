@@ -47,7 +47,10 @@ Parsers are in `scripts/sources/`, shared logic in `scripts/lib/common.mjs`, cat
 - `1.2.0` – GDC Awards
 - `1.2.1` – Golden Joystick nominees
 - `1.3.0` – Steam Awards
-- `2.0.0` – Compare view
+- `2.0.0` - Compare view
+- `2.0.1` - Cover audit: Steam / Wikidata / Wikipedia / iTunes fallbacks, non-game entries removed
+- `2.1.0` - Main menu: landing screen and Compare as the fifth menu entry
+- `2.1.1` - Renamed to GOTY Atlas
 
 Unofficial fan project.
 
