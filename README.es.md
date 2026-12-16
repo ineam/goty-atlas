@@ -30,6 +30,7 @@ GOTY Atlas reúne **The Game Awards**, los **Golden Joystick Awards**, los **GDC
 | 🎮 **Juegos** | Muro de pósters con búsqueda; abre un juego para ver todas sus victorias y nominaciones. |
 | 📊 **Clasificaciones** | Más victorias, más nominaciones, *nominados que nunca ganaron* y la mayor barrida de cada año. |
 | 🔀 **Comparar** | Matriz de coincidencias del Juego del Año entre galas y juegos premiados en varias. |
+| 🔎 **Buscar y compartir** | Pulsa `/` o `Ctrl+K` para encontrar cualquier juego en todas las galas. Cada vista tiene su enlace (`#/tga/2023`, `#/tga/2023/game/elden-ring`) y el botón Atrás funciona. |
 | 🌍 **5 idiomas** | English, العربية (con escritura de derecha a izquierda), Español, 中文 y हिन्दी. |
 
 ## 📚 Datos

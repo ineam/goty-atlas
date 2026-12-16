@@ -47,6 +47,7 @@ GOTY Atlas puts **The Game Awards**, the **Golden Joystick Awards**, the **GDC A
 | 🎮 **Games** | A searchable poster wall; open a game for its complete wins and nominations. |
 | 📊 **Leaderboards** | Most wins, most nominations, *nominated but never won*, and the biggest sweep of each year. |
 | 🔀 **Compare** | A Game of the Year agreement matrix across shows, plus games honoured at several shows. |
+| 🔎 **Search & share** | Press `/` or `Ctrl+K` to find any game across all shows. Every view has its own link (`#/tga/2023`, `#/tga/2023/game/elden-ring`), and the back button works. |
 | 🎨 **Per-show themes** | Gold, red, teal and blue, so you always know where you are. |
 | 🖼️ **99% covers** | Wikipedia first, then Steam, Wikidata, and the iTunes API as fallbacks. |
 | 🌍 **5 languages** | English, العربية (right-to-left), Español, 中文, हिन्दी — detected from your browser on the first visit and remembered afterwards; switch any time in the header or open `?lang=ar`. |

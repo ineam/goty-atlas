@@ -19,6 +19,9 @@
 
   "search.global": "Buscar cualquier juego…",
   "search.games": "Buscar entre todos los juegos…",
+  "search.open": "Buscar en todos los premios",
+  "search.palette": "Buscar un juego en todos los premios…",
+  "search.empty": "No se encontró ningún juego",
 
   "header.home.title": "GOTY Atlas",
   "header.home.sub": "Cuatro premios · ganadores, nominados y portadas en un solo lugar",

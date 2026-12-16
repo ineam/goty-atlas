@@ -19,6 +19,9 @@
 
   "search.global": "Search any game…",
   "search.games": "Search among all games…",
+  "search.open": "Search all shows",
+  "search.palette": "Search a game in all shows…",
+  "search.empty": "No game found",
 
   "header.home.title": "GOTY Atlas",
   "header.home.sub": "Four shows · winners, nominees and cover art in one place",

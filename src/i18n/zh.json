@@ -19,6 +19,9 @@
 
   "search.global": "搜索任意游戏…",
   "search.games": "在所有游戏中搜索…",
+  "search.open": "搜索所有奖项",
+  "search.palette": "在所有奖项中搜索游戏…",
+  "search.empty": "未找到游戏",
 
   "header.home.title": "GOTY Atlas",
   "header.home.sub": "四大奖项 · 获奖者、提名与封面尽在一处",

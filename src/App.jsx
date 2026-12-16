@@ -11,6 +11,8 @@ import LangSwitch from './components/LangSwitch.jsx'
 import ThemeSwitch from './components/ThemeSwitch.jsx'
 import { SHOWS } from './lib/shows.js'
 import { buildShow } from './lib/data.js'
+import SearchPalette from './components/SearchPalette.jsx'
+import { parseRoute, formatRoute } from './lib/route.js'
 import { useI18n } from './i18n/index.jsx'
 
 const TABS = [
@@ -24,38 +26,61 @@ const lastYear = (show) => show.years[show.years.length - 1].year
 
 export default function App() {
   const { t, n } = useI18n()
-  // mode: 'home' (landing) | a show id | 'compare'
-  const [mode, setMode] = useState('home')
-  const [lastShowId, setLastShowId] = useState(SHOWS[0].id)
+  // the URL hash is the source of truth: #/  #/compare  #/<show>[/<year|tab>][/game/<id>]
+  const [route, setRoute] = useState(parseRoute)
+  const [lastShowId, setLastShowId] = useState(SHOWS.some((s) => s.id === route.mode) ? route.mode : SHOWS[0].id)
+  const mode = route.mode
   const showId = SHOWS.some((s) => s.id === mode) ? mode : lastShowId
   const show = useMemo(() => buildShow(SHOWS.find((s) => s.id === showId)), [showId])
   const isShow = mode === showId && SHOWS.some((s) => s.id === mode)
 
-  const [tab, setTab] = useState('years')
-  const [year, setYear] = useState(lastYear(show))
+  const tab = route.tab
+  const year = show.years.some((y) => y.year === route.year) ? route.year : lastYear(show)
+  const gameId = route.game
   const [query, setQuery] = useState('')
-  const [gameId, setGameId] = useState(null)
+  const [searchOpen, setSearchOpen] = useState(false)
+
+  useEffect(() => {
+    const onHash = () => {
+      setRoute(parseRoute())
+      window.scrollTo({ top: 0 })
+    }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  useEffect(() => {
+    const onKey = (e) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setSearchOpen(true)
+      } else if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault()
+        setSearchOpen(true)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   useEffect(() => {
     document.documentElement.dataset.show = mode
+    if (SHOWS.some((s) => s.id === mode)) setLastShowId(mode)
   }, [mode])
 
-  const openShow = (id, { game = null, y = null, t: tabId = 'years' } = {}) => {
-    const next = buildShow(SHOWS.find((s) => s.id === id))
-    setMode(id)
-    setLastShowId(id)
-    setYear(y ?? lastYear(next))
-    setTab(tabId)
-    setGameId(game)
-    window.scrollTo({ top: 0 })
+  const go = (next) => {
+    const hash = formatRoute(next)
+    if (window.location.hash === hash) setRoute(next)
+    else window.location.hash = hash
   }
+  const base = { mode: showId, tab, year: route.year, game: null }
+  const setTab = (id) => go({ ...base, tab: id })
+  const setYear = (y) => go({ ...base, tab: 'years', year: y })
+  const setGameId = (id) => go({ ...base, game: id })
+  const openShow = (id, { game = null, y = null, t: tabId = 'years' } = {}) => go({ mode: id, tab: tabId, year: y, game })
   const openYear = (y) => openShow(showId, { y })
-  const goMode = (m) => {
-    if (SHOWS.some((s) => s.id === m)) return openShow(m)
-    setMode(m)
-    setGameId(null)
-    window.scrollTo({ top: 0 })
-  }
+  const goMode = (m) => (SHOWS.some((s) => s.id === m) ? openShow(m) : go({ mode: m, tab: 'years', year: null, game: null }))
 
   const title = isShow ? t(`show.${show.id}.name`) : mode === 'compare' ? t('header.compare.title') : t('header.home.title')
   const sub = isShow
@@ -89,6 +114,7 @@ export default function App() {
               onChange={(e) => { setQuery(e.target.value); setTab('games') }}
             />
           )}
+          <button className="search-btn" onClick={() => setSearchOpen(true)} aria-label={t('search.open')} title={`${t('search.open')} (Ctrl+K)`}>🔎</button>
           <LangSwitch />
           <ThemeSwitch />
         </div>
@@ -151,6 +177,11 @@ export default function App() {
         {t('footer.data')} ·{' '}
         <a href="https://github.com/ineam/goty-atlas" target="_blank" rel="noreferrer">{t('footer.star')}</a>
       </footer>
+      <SearchPalette
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onPick={(id, game) => { setSearchOpen(false); openShow(id, { game }) }}
+      />
       {isShow && <GameModal show={show} gameId={gameId} onClose={() => setGameId(null)} onYear={openYear} />}
     </>
   )
