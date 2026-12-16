@@ -12,7 +12,7 @@ export const SKIP = new RegExp(
     'publisher', 'student', 'hardware', 'company', 'magazine', 'website', 'lifetime', 'contribution', 'ambassador',
     'pioneer', 'breakthrough', 'newcomer', 'person', 'special', 'best developer', 'maverick', 'ceremony',
     'software house', 'retailer', 'writer', 'pages', 'scoop', 'character', '^(hero|villain) of', 'youtube', 'trailer',
-    '^best ad$', 'innovation of the year', 'rising star', 'comeback',
+    '^best ad$', 'innovation of the year', 'rising star', 'comeback', 'programmer', 'services to', 'promotional', 'advert', 'play of the year', 'fan creation', 'fan game',
   ].join('|'),
   'i',
 )

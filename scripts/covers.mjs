@@ -3,7 +3,7 @@ import path from 'node:path'
 
 const UA = { 'User-Agent': 'GameAwardsExplorer/1.0 (personal project)' }
 const CACHE = path.resolve('scripts/.cache.json')
-const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, 'utf8')) : { search: {}, files: {} }
+export const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, 'utf8')) : { search: {}, files: {} }
 export const saveCache = () => fs.writeFileSync(CACHE, JSON.stringify(cache))
 
 const slugKey = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()

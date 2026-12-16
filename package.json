@@ -1,7 +1,7 @@
 {
   "name": "all-game-awards-explorer",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,7 +11,8 @@
     "data:tga": "node scripts/build.mjs tga",
     "data:gj": "node scripts/build.mjs goldenjoystick",
     "data:gdc": "node scripts/build.mjs gdc",
-    "data:steam": "node scripts/build.mjs steam"
+    "data:steam": "node scripts/build.mjs steam",
+    "covers": "node scripts/fill-covers.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.11.0",
@@ -23,6 +24,7 @@
     "vite": "^5.4.10"
   }
 }
+
 
 
 

@@ -120,6 +120,7 @@ export async function enrichGoldenJoystick(years) {
       let cur = null
       const lists = new Map()
       for (const l of lines) {
+        if (/^best\s|\bof the year$|^studio of|choice award$/i.test(l) && !headings.has(norm(l))) { cur = null; continue }
         const h = headings.get(norm(l)) ?? headings.get(aliases[norm(l)] ?? '')
         if (h && l.length < 60) { cur = []; lists.set(h, cur); continue }
         if (!cur) continue
