@@ -1,5 +1,8 @@
 # GOTY Atlas
 
+[![Deploy](https://github.com/ineam/goty-atlas/actions/workflows/deploy.yml/badge.svg)](https://github.com/ineam/goty-atlas/actions/workflows/deploy.yml)
+**Live:** https://ineam.github.io/goty-atlas/
+
 An interactive explorer for four video game award shows — **The Game Awards**, **Golden Joystick Awards**, **GDC Awards** and **Steam Awards** — with winners, nominees, cover art and a cross-show comparison.
 
 ## Run
@@ -51,6 +54,7 @@ Parsers are in `scripts/sources/`, shared logic in `scripts/lib/common.mjs`, cat
 - `2.0.1` - Cover audit: Steam / Wikidata / Wikipedia / iTunes fallbacks, non-game entries removed
 - `2.1.0` - Main menu: landing screen and Compare as the fifth menu entry
 - `2.1.1` - Renamed to GOTY Atlas
+- `2.1.2` - GitHub Pages deployment (Actions workflow, `/goty-atlas/` base path)
 
 Unofficial fan project.
 
