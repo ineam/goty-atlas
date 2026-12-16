@@ -1,8 +1,10 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import Cover from './Cover.jsx'
-import { groupColor, groupLabels } from '../lib/data.js'
+import { groupColor } from '../lib/data.js'
+import { useI18n } from '../i18n/index.jsx'
 
 export default function GameModal({ show, gameId, onClose, onYear }) {
+  const { t } = useI18n()
   const g = gameId ? show.gameById.get(gameId) : null
   const byYear = g
     ? [...g.entries].sort((a, b) => a.year - b.year || Number(b.won) - Number(a.won)).reduce((acc, e) => {
@@ -23,15 +25,15 @@ export default function GameModal({ show, gameId, onClose, onYear }) {
             onClick={(e) => e.stopPropagation()}
           >
             {g.cover && <div className="modal-glow" style={{ backgroundImage: `url(${g.cover})` }} />}
-            <button className="modal-close" onClick={onClose} aria-label="Close">✕</button>
+            <button className="modal-close" onClick={onClose} aria-label={t('modal.close')}>✕</button>
             <div className="modal-head">
               <Cover title={g.title} src={g.cover} className="modal-cover" />
               <div>
-                <p className="eyebrow">{show.short} · {g.firstYear === g.lastYear ? g.firstYear : `${g.firstYear} – ${g.lastYear}`}</p>
+                <p className="eyebrow">{t(`show.${show.id}.short`)} · {g.firstYear === g.lastYear ? g.firstYear : `${g.firstYear} – ${g.lastYear}`}</p>
                 <h2>{g.title}</h2>
                 <div className="badges">
-                  <span className="badge gold">🏆 {g.wins} {g.wins === 1 ? 'win' : 'wins'}</span>
-                  {show.hasNominees && <span className="badge">★ {g.noms} {g.noms === 1 ? 'nomination' : 'nominations'}</span>}
+                  <span className="badge gold">🏆 {t('modal.wins', { count: g.wins })}</span>
+                  {show.hasNominees && <span className="badge">★ {t('modal.noms', { count: g.noms })}</span>}
                 </div>
               </div>
             </div>
@@ -43,7 +45,7 @@ export default function GameModal({ show, gameId, onClose, onYear }) {
                     {list.map((e, i) => (
                       <span key={i} className={`m-cat ${e.won ? 'won' : ''}`} style={{ '--c': groupColor(e.group) }}>
                         {e.won ? '🏆' : '•'} {e.cat}
-                        <i>{groupLabels[e.group]}</i>
+                        <i>{t(`group.${e.group}`)}</i>
                       </span>
                     ))}
                   </div>

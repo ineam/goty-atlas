@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import Cover from '../components/Cover.jsx'
-import { coverOf, gotyOf, groupColor, groupLabels, yearHasNominees } from '../lib/data.js'
+import { coverOf, gotyOf, groupColor, yearHasNominees } from '../lib/data.js'
+import { useI18n } from '../i18n/index.jsx'
 
 export default function YearsView({ show, year, setYear, openGame }) {
+  const { t } = useI18n()
   const [group, setGroup] = useState('all')
   const [winnersOnly, setWinnersOnly] = useState(false)
   const stripRef = useRef(null)
@@ -33,11 +35,11 @@ export default function YearsView({ show, year, setYear, openGame }) {
           <div className="hero-inner">
             <Cover title={goty.winner.title} src={coverOf(goty.winner, show)} className="hero-cover" onClick={() => openGame(goty.winner.id)} />
             <div className="hero-text">
-              <p className="eyebrow">🏆 {goty.name} · {y.year}</p>
+              <p className="eyebrow">🏆 {t(`group.${goty.group}`)} · {y.year}</p>
               <h1 onClick={() => openGame(goty.winner.id)}>{goty.winner.title}</h1>
               {goty.nominees.length > 0 && (
                 <>
-                  <p className="muted">Also nominated</p>
+                  <p className="muted">{t('years.alsoNominated')}</p>
                   <div className="hero-noms">
                     {goty.nominees.map((n) => (
                       <button key={n.id} className="mini" onClick={() => openGame(n.id)} title={n.title}>
@@ -53,21 +55,21 @@ export default function YearsView({ show, year, setYear, openGame }) {
         </motion.section>
       )}
 
-      {!nominees && <div className="notice">ℹ️ Only winners are published for {y.year} — nominee lists aren’t available.</div>}
+      {!nominees && <div className="notice">{t('years.noNominees', { year: y.year })}</div>}
 
       <div className="toolbar">
         <div className="chips">
-          <button className={`chip ${group === 'all' ? 'on' : ''}`} onClick={() => setGroup('all')}>All ({y.categories.length})</button>
+          <button className={`chip ${group === 'all' ? 'on' : ''}`} onClick={() => setGroup('all')}>{t('years.all', { count: y.categories.length })}</button>
           {groupsHere.map((g) => (
             <button key={g} className={`chip ${group === g ? 'on' : ''}`} style={{ '--c': groupColor(g) }} onClick={() => setGroup(g)}>
-              {groupLabels[g]}
+              {t(`group.${g}`)}
             </button>
           ))}
         </div>
         {nominees && (
           <label className="switch">
             <input type="checkbox" checked={winnersOnly} onChange={(e) => setWinnersOnly(e.target.checked)} />
-            <span /> Winners only
+            <span /> {t('years.winnersOnly')}
           </label>
         )}
       </div>
@@ -86,7 +88,7 @@ export default function YearsView({ show, year, setYear, openGame }) {
             <button className="winner" onClick={() => openGame(c.winner.id)}>
               <Cover title={c.winner.title} src={coverOf(c.winner, show)} />
               <div>
-                <span className="trophy">🏆 Winner</span>
+                <span className="trophy">🏆 {t('years.winner')}</span>
                 <strong>{c.winner.title}</strong>
               </div>
             </button>

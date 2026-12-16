@@ -2,17 +2,25 @@ import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import Cover from '../components/Cover.jsx'
 import { compareShows, crossGames, gotyMatrix } from '../lib/compare.js'
+import { useI18n } from '../i18n/index.jsx'
 
 function ShowPills({ game, onJump }) {
+  const { t, n } = useI18n()
   return (
     <div className="cmp-pills">
       {compareShows.map((s) => {
         const e = game.byShow[s.id]
         if (!e) return null
         return (
-          <button key={s.id} className={`cmp-pill ${e.wins ? 'won' : ''}`} data-show-pill={s.id} title={`${s.name}: ${e.wins} wins, ${e.noms} entries`} onClick={(ev) => { ev.stopPropagation(); onJump(s.id, game.id) }}>
+          <button
+            key={s.id}
+            className={`cmp-pill ${e.wins ? 'won' : ''}`}
+            data-show-pill={s.id}
+            title={t('compare.pill', { show: t(`show.${s.id}.name`), wins: n(e.wins), noms: n(e.noms) })}
+            onClick={(ev) => { ev.stopPropagation(); onJump(s.id, game.id) }}
+          >
             <span>{s.icon}</span>
-            {e.wins > 0 ? `🏆 ${e.wins}` : `★ ${e.noms}`}
+            {e.wins > 0 ? `🏆 ${n(e.wins)}` : `★ ${n(e.noms)}`}
           </button>
         )
       })}
@@ -21,6 +29,7 @@ function ShowPills({ game, onJump }) {
 }
 
 export default function CompareView({ onJump, onYear }) {
+  const { t, n } = useI18n()
   const [minShows, setMinShows] = useState(2)
   const [mode, setMode] = useState('win')
   const [query, setQuery] = useState('')
@@ -35,14 +44,14 @@ export default function CompareView({ onJump, onYear }) {
   return (
     <div className="cmp">
       <section className="panel">
-        <h3>🎯 Game of the Year — who agrees?</h3>
-        <p className="muted">Each show's top prize per year. Highlighted rows have at least two shows crowning the same game.</p>
+        <h3>🎯 {t('compare.gotyTitle')}</h3>
+        <p className="muted">{t('compare.gotySub')}</p>
         <div className="matrix-wrap">
           <table className="matrix">
             <thead>
               <tr>
-                <th>Year</th>
-                {compareShows.map((s) => <th key={s.id}>{s.icon} {s.short}</th>)}
+                <th>{t('compare.year')}</th>
+                {compareShows.map((s) => <th key={s.id}>{s.icon} {t(`show.${s.id}.short`)}</th>)}
               </tr>
             </thead>
             <tbody>
@@ -70,18 +79,18 @@ export default function CompareView({ onJump, onYear }) {
       </section>
 
       <section className="panel">
-        <h3>🔀 Games honoured across several shows</h3>
+        <h3>🔀 {t('compare.honoured')}</h3>
         <div className="toolbar">
-          <input className="search" placeholder="Filter by title…" value={query} onChange={(e) => setQuery(e.target.value)} />
+          <input className="search" placeholder={t('compare.filter')} value={query} onChange={(e) => setQuery(e.target.value)} />
           <div className="chips">
-            {[['win', 'Won at'], ['any', 'Appeared at']].map(([k, label]) => (
+            {[['win', t('compare.wonAt')], ['any', t('compare.appearedAt')]].map(([k, label]) => (
               <button key={k} className={`chip ${mode === k ? 'on' : ''}`} onClick={() => setMode(k)}>{label}</button>
             ))}
-            {[1, 2, 3, 4].filter((n) => n <= compareShows.length).map((n) => (
-              <button key={n} className={`chip ${minShows === n ? 'on' : ''}`} onClick={() => setMinShows(n)}>{n}+ shows</button>
+            {[1, 2, 3, 4].filter((c) => c <= compareShows.length).map((c) => (
+              <button key={c} className={`chip ${minShows === c ? 'on' : ''}`} onClick={() => setMinShows(c)}>{t('compare.minShows', { count: c })}</button>
             ))}
           </div>
-          <span className="muted">{list.length} games</span>
+          <span className="muted">{t('games.count', { count: list.length })}</span>
         </div>
         <div className="poster-grid cmp-grid">
           {list.slice(0, 120).map((g, i) => (
@@ -92,7 +101,7 @@ export default function CompareView({ onJump, onYear }) {
             </motion.div>
           ))}
         </div>
-        {list.length > 120 && <p className="muted center">Showing the first 120 — narrow the filters to see the rest.</p>}
+        {list.length > 120 && <p className="muted center">{t('compare.first', { count: 120 })}</p>}
       </section>
     </div>
   )

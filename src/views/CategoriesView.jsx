@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import Cover from '../components/Cover.jsx'
-import { coverOf, groupColor, groupLabels, groupIds } from '../lib/data.js'
+import { coverOf, groupColor, groupIds } from '../lib/data.js'
+import { useI18n } from '../i18n/index.jsx'
 
 export default function CategoriesView({ show, openGame, openYear }) {
+  const { t } = useI18n()
   const present = useMemo(
     () => groupIds.filter((g) => show.years.some((y) => y.categories.some((c) => c.group === g))),
     [show],
@@ -20,7 +22,7 @@ export default function CategoriesView({ show, openGame, openYear }) {
       <div className="chips big">
         {present.map((g) => (
           <button key={g} className={`chip ${active === g ? 'on' : ''}`} style={{ '--c': groupColor(g) }} onClick={() => setGroup(g)}>
-            {groupLabels[g]}
+            {t(`group.${g}`)}
           </button>
         ))}
       </div>
@@ -36,7 +38,7 @@ export default function CategoriesView({ show, openGame, openYear }) {
                   <button className="winner big" onClick={() => openGame(c.winner.id)}>
                     <Cover title={c.winner.title} src={coverOf(c.winner, show)} />
                     <div>
-                      <span className="trophy">🏆 {c.name === groupLabels[active] || r.cats.length > 1 ? 'Winner' : c.name}</span>
+                      <span className="trophy">🏆 {t('years.winner')}</span>
                       <strong>{c.winner.title}</strong>
                     </div>
                   </button>

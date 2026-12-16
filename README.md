@@ -21,6 +21,8 @@
 ![Data](https://img.shields.io/badge/data-Wikipedia_·_Wikidata_·_Steam-1f6feb?style=flat-square&logo=wikipedia&logoColor=white)
 ![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)
 
+**🌍 English** · [العربية](README.ar.md) · [Español](README.es.md) · [中文](README.zh.md) · [हिन्दी](README.hi.md)
+
 [**Live demo**](https://ineam.github.io/goty-atlas/) · [**Report a bug**](https://github.com/ineam/goty-atlas/issues/new?template=bug_report.yml) · [**Suggest a show**](https://github.com/ineam/goty-atlas/issues/new?template=add_show.yml) · [**Contribute**](CONTRIBUTING.md)
 
 <br />
@@ -47,6 +49,7 @@ GOTY Atlas puts **The Game Awards**, the **Golden Joystick Awards**, the **GDC A
 | 🔀 **Compare** | A Game of the Year agreement matrix across shows, plus games honoured at several shows. |
 | 🎨 **Per-show themes** | Gold, red, teal and blue, so you always know where you are. |
 | 🖼️ **99% covers** | Wikipedia first, then Steam, Wikidata, and the iTunes API as fallbacks. |
+| 🌍 **5 languages** | English, العربية (right-to-left), Español, 中文, हिन्दी — switch in the header or open ?lang=ar. |
 | 📱 **Responsive** | Works from a phone to a wide monitor. |
 
 ## 🖼️ Screenshots
@@ -142,7 +145,7 @@ goty-atlas/
 - [x] Cross-show Compare view
 - [x] Main menu and per-show themes
 - [x] GitHub Pages deployment
-- [ ] 🌍 Translations: Arabic (RTL), Spanish, Mandarin and Hindi
+- [x] 🌍 Translations: Arabic (RTL), Spanish, Mandarin and Hindi
 - [ ] 🌗 Light / dark mode switch
 - [ ] More shows: BAFTA Games, D.I.C.E., Japan Game Awards
 - [ ] Shareable deep links to a game or a ceremony

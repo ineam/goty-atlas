@@ -34,3 +34,9 @@ npm run dev        # http://localhost:5173/goty-atlas/
 ## Licence
 
 By contributing you agree that your contributions are released under the [MIT licence](LICENSE).
+
+## Translations
+
+UI strings live in src/i18n/<lang>.json (English is the reference). To fix a translation edit that file; to add a language copy en.json, translate it, register it in src/i18n/index.jsx and run 
+pm run i18n:check (it verifies every key and placeholder). Game titles and official award names are intentionally left untouched.
+

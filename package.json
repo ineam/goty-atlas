@@ -1,7 +1,7 @@
 {
   "name": "goty-atlas",
   "private": true,
-  "version": "2.2.0",
+  "version": "2.3.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -12,7 +12,8 @@
     "data:gj": "node scripts/build.mjs goldenjoystick",
     "data:gdc": "node scripts/build.mjs gdc",
     "data:steam": "node scripts/build.mjs steam",
-    "covers": "node scripts/fill-covers.mjs"
+    "covers": "node scripts/fill-covers.mjs",
+    "i18n:check": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.11.0",
@@ -24,6 +25,8 @@
     "vite": "^5.4.10"
   }
 }
+
+
 
 
 

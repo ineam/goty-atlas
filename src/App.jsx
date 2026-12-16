@@ -7,19 +7,22 @@ import LeaderboardView from './views/LeaderboardView.jsx'
 import CompareView from './views/CompareView.jsx'
 import HomeView from './views/HomeView.jsx'
 import GameModal from './components/GameModal.jsx'
+import LangSwitch from './components/LangSwitch.jsx'
 import { SHOWS } from './lib/shows.js'
 import { buildShow } from './lib/data.js'
+import { useI18n } from './i18n/index.jsx'
 
 const TABS = [
-  ['years', '🗓  Ceremonies'],
-  ['cats', '🏷  Categories'],
-  ['games', '🎮  Games'],
-  ['board', '📊  Leaderboard'],
+  ['years', '🗓', 'tabs.years'],
+  ['cats', '🏷', 'tabs.cats'],
+  ['games', '🎮', 'tabs.games'],
+  ['board', '📊', 'tabs.board'],
 ]
 
 const lastYear = (show) => show.years[show.years.length - 1].year
 
 export default function App() {
+  const { t, n } = useI18n()
   // mode: 'home' (landing) | a show id | 'compare'
   const [mode, setMode] = useState('home')
   const [lastShowId, setLastShowId] = useState(SHOWS[0].id)
@@ -36,12 +39,12 @@ export default function App() {
     document.documentElement.dataset.show = mode
   }, [mode])
 
-  const openShow = (id, { game = null, y = null, t = 'years' } = {}) => {
+  const openShow = (id, { game = null, y = null, t: tabId = 'years' } = {}) => {
     const next = buildShow(SHOWS.find((s) => s.id === id))
     setMode(id)
     setLastShowId(id)
     setYear(y ?? lastYear(next))
-    setTab(t)
+    setTab(tabId)
     setGameId(game)
     window.scrollTo({ top: 0 })
   }
@@ -53,46 +56,53 @@ export default function App() {
     window.scrollTo({ top: 0 })
   }
 
-  const title = isShow ? show.name : mode === 'compare' ? 'Compare all shows' : 'GOTY Atlas'
+  const title = isShow ? t(`show.${show.id}.name`) : mode === 'compare' ? t('header.compare.title') : t('header.home.title')
   const sub = isShow
-    ? `Every winner${show.hasNominees ? ' & nominee' : ''} · ${show.years[0].year} → ${lastYear(show)} · ${show.tagline}`
+      ? t(show.hasNominees ? 'header.show.subNoms' : 'header.show.sub', {
+        from: `\u2066${show.years[0].year}\u2069`,
+        to: `\u2066${lastYear(show)}\u2069`,
+        tagline: t(`show.${show.id}.tagline`),
+      })
     : mode === 'compare'
-      ? 'Game of the Year agreement and games honoured across several shows'
-      : 'Four shows · winners, nominees and cover art in one place'
+      ? t('header.compare.sub')
+      : t('header.home.sub')
   const icon = isShow ? show.icon : mode === 'compare' ? '🔀' : '🏆'
 
   return (
     <>
       <div className="aurora" />
       <header className="top">
-        <button className="brand" onClick={() => goMode('home')} title="Back to the main menu">
+        <button className="brand" onClick={() => goMode('home')} title={t('nav.back')}>
           <span className="logo">{icon}</span>
           <div>
-            <h1>{title} <b>Explorer</b></h1>
+            <h1>{title} <b>{t('brand.explorer')}</b></h1>
             <p>{sub}</p>
           </div>
         </button>
-        {isShow && (
-          <input
-            className="search global"
-            placeholder="Search any game…"
-            value={query}
-            onChange={(e) => { setQuery(e.target.value); setTab('games') }}
-          />
-        )}
+        <div className="top-tools">
+          {isShow && (
+            <input
+              className="search global"
+              placeholder={t('search.global')}
+              value={query}
+              onChange={(e) => { setQuery(e.target.value); setTab('games') }}
+            />
+          )}
+          <LangSwitch />
+        </div>
       </header>
 
-      <nav className="show-switch" aria-label="Main menu">
+      <nav className="show-switch" aria-label={t('nav.menu')}>
         <button className={mode === 'home' ? 'active home' : 'home'} onClick={() => goMode('home')}>
-          <span>🏠</span> Home
+          <span>🏠</span> {t('nav.home')}
         </button>
         {SHOWS.map((s) => (
           <button key={s.id} className={s.id === mode ? 'active' : ''} data-show-btn={s.id} onClick={() => goMode(s.id)}>
-            <span>{s.icon}</span> {s.short}
+            <span>{s.icon}</span> {t(`show.${s.id}.short`)}
           </button>
         ))}
         <button className={mode === 'compare' ? 'active compare' : 'compare'} data-show-btn="compare" onClick={() => goMode('compare')}>
-          <span>🔀</span> Compare
+          <span>🔀</span> {t('nav.compare')}
         </button>
       </nav>
 
@@ -108,19 +118,19 @@ export default function App() {
         <>
           <div className="stats">
             {[
-              [show.stats.ceremonies, 'ceremonies'],
-              [show.stats.categories, 'category types'],
-              [show.stats.games, 'games'],
-              show.hasNominees ? [show.stats.entries, 'nominations & wins'] : [show.stats.wins, 'winners'],
-            ].map(([n, l]) => (
-              <div key={l}><strong>{n}</strong><span>{l}</span></div>
+              [show.stats.ceremonies, t('stats.ceremonies')],
+              [show.stats.categories, t('stats.categories')],
+              [show.stats.games, t('stats.games')],
+              show.hasNominees ? [show.stats.entries, t('stats.nominationsWins')] : [show.stats.wins, t('stats.winners')],
+            ].map(([num, l]) => (
+              <div key={l}><strong>{n(num)}</strong><span>{l}</span></div>
             ))}
           </div>
 
           <nav className="tabs">
-            {TABS.map(([id, label]) => (
+            {TABS.map(([id, ico, key]) => (
               <button key={id} className={tab === id ? 'active' : ''} onClick={() => setTab(id)}>
-                {label}
+                {ico}  {t(key)}
                 {tab === id && <motion.i layoutId="tabline" />}
               </button>
             ))}
@@ -136,11 +146,10 @@ export default function App() {
       )}
 
       <footer>
-        Data: Wikipedia &amp; official award sites · Cover art: Wikipedia, Wikimedia Commons, Steam, Apple · Unofficial fan project ·{' '}
-        <a href="https://github.com/ineam/goty-atlas" target="_blank" rel="noreferrer">⭐ Star on GitHub</a>
+        {t('footer.data')} ·{' '}
+        <a href="https://github.com/ineam/goty-atlas" target="_blank" rel="noreferrer">{t('footer.star')}</a>
       </footer>
       {isShow && <GameModal show={show} gameId={gameId} onClose={() => setGameId(null)} onYear={openYear} />}
     </>
   )
 }
-
