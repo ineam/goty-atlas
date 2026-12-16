@@ -4,6 +4,7 @@ import es from './es.json'
 import zh from './zh.json'
 import hi from './hi.json'
 import ar from './ar.json'
+import { pickLanguage } from './detect.js'
 
 export const LANGS = [
   { id: 'en', native: 'English', dir: 'ltr', locale: 'en' },
@@ -17,16 +18,14 @@ const DICTS = { en, es, zh, hi, ar }
 
 function detect() {
   try {
-    const q = new URLSearchParams(window.location.search).get('lang')
-    if (q && DICTS[q]) return q
-    const saved = localStorage.getItem('lang')
-    if (saved && DICTS[saved]) return saved
-    for (const l of navigator.languages || [navigator.language]) {
-      const base = (l || '').slice(0, 2).toLowerCase()
-      if (DICTS[base]) return base
-    }
-  } catch {}
-  return 'en'
+    return pickLanguage({
+      query: new URLSearchParams(window.location.search).get('lang'),
+      saved: localStorage.getItem('lang'),
+      browser: navigator.languages?.length ? navigator.languages : [navigator.language],
+    })
+  } catch {
+    return 'en'
+  }
 }
 
 const loadedFonts = new Set()

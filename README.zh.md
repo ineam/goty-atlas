@@ -52,7 +52,7 @@ npm install
 npm run dev        # http://localhost:5173/goty-atlas/
 ```
 
-在网址后加上 `?lang=zh` 可强制使用中文。更多细节、示意图和路线图请见[英文 README](README.md)。
+首次访问时会根据浏览器语言自动选择并记住；你可随时切换，也可在网址后加上 `?lang=zh`。更多细节、示意图和路线图请见[英文 README](README.md)。
 
 ## 🤝 参与贡献与许可
 

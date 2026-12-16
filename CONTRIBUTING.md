@@ -37,6 +37,6 @@ By contributing you agree that your contributions are released under the [MIT li
 
 ## Translations
 
-UI strings live in src/i18n/<lang>.json (English is the reference). To fix a translation edit that file; to add a language copy en.json, translate it, register it in src/i18n/index.jsx and run 
-pm run i18n:check (it verifies every key and placeholder). Game titles and official award names are intentionally left untouched.
+UI strings live in `src/i18n/<lang>.json` (English is the reference). To fix a translation edit that file; to add a language copy `en.json`, translate it, register it in `src/i18n/index.jsx` and `src/i18n/detect.js`, then run `npm run i18n:check` (it verifies every key and placeholder). Game titles and official award names are intentionally left untouched.
 
+Language detection lives in `src/i18n/detect.js`: URL `?lang=` > saved choice > first supported language of the browser list > English. All Chinese variants map to Simplified Chinese, and no location or timezone is used. `npm run test:detect` covers the rules.

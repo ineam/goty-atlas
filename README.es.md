@@ -52,7 +52,7 @@ npm install
 npm run dev        # http://localhost:5173/goty-atlas/
 ```
 
-Abre `?lang=es` para forzar el idioma. Más detalles, diagramas y hoja de ruta en el [README en inglés](README.md).
+El idioma se detecta la primera vez a partir del navegador y se recuerda después; cámbialo cuando quieras o usa `?lang=es`. Más detalles, diagramas y hoja de ruta en el [README en inglés](README.md).
 
 ## 🤝 Contribuir y licencia
 

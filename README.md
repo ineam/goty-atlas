@@ -49,7 +49,7 @@ GOTY Atlas puts **The Game Awards**, the **Golden Joystick Awards**, the **GDC A
 | 🔀 **Compare** | A Game of the Year agreement matrix across shows, plus games honoured at several shows. |
 | 🎨 **Per-show themes** | Gold, red, teal and blue, so you always know where you are. |
 | 🖼️ **99% covers** | Wikipedia first, then Steam, Wikidata, and the iTunes API as fallbacks. |
-| 🌍 **5 languages** | English, العربية (right-to-left), Español, 中文, हिन्दी — switch in the header or open ?lang=ar. |
+| 🌍 **5 languages** | English, العربية (right-to-left), Español, 中文, हिन्दी — detected from your browser on the first visit and remembered afterwards; switch any time in the header or open `?lang=ar`. |
 | 📱 **Responsive** | Works from a phone to a wide monitor. |
 
 ## 🖼️ Screenshots
