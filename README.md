@@ -1,4 +1,4 @@
-# All Game Awards Explorer
+# GOTY Atlas
 
 An interactive explorer for four video game award shows — **The Game Awards**, **Golden Joystick Awards**, **GDC Awards** and **Steam Awards** — with winners, nominees, cover art and a cross-show comparison.
 
@@ -50,3 +50,4 @@ Parsers are in `scripts/sources/`, shared logic in `scripts/lib/common.mjs`, cat
 - `2.0.0` – Compare view
 
 Unofficial fan project.
+

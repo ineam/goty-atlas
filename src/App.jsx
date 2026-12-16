@@ -53,7 +53,7 @@ export default function App() {
     window.scrollTo({ top: 0 })
   }
 
-  const title = isShow ? show.name : mode === 'compare' ? 'Compare all shows' : 'All Game Awards'
+  const title = isShow ? show.name : mode === 'compare' ? 'Compare all shows' : 'GOTY Atlas'
   const sub = isShow
     ? `Every winner${show.hasNominees ? ' & nominee' : ''} · ${show.years[0].year} → ${lastYear(show)} · ${show.tagline}`
     : mode === 'compare'
@@ -140,3 +140,4 @@ export default function App() {
     </>
   )
 }
+
