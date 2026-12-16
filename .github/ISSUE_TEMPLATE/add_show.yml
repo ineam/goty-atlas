@@ -1,0 +1,21 @@
+name: 🏆 Add a show or dataset
+description: Suggest a new award show (BAFTA, D.I.C.E., …) or missing years
+labels: [enhancement, data]
+body:
+  - type: input
+    id: show
+    attributes:
+      label: Award show
+      placeholder: BAFTA Games Awards
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Where can the data be found?
+      description: Wikipedia page, official site… (nominees and winners if possible)
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Years covered, categories to include or skip, anything unusual.

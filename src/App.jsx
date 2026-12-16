@@ -135,7 +135,10 @@ export default function App() {
         </>
       )}
 
-      <footer>Data: Wikipedia &amp; official award sites · Cover art: Wikipedia, Wikimedia Commons, Steam, Apple · Unofficial fan project</footer>
+      <footer>
+        Data: Wikipedia &amp; official award sites · Cover art: Wikipedia, Wikimedia Commons, Steam, Apple · Unofficial fan project ·{' '}
+        <a href="https://github.com/ineam/goty-atlas" target="_blank" rel="noreferrer">⭐ Star on GitHub</a>
+      </footer>
       {isShow && <GameModal show={show} gameId={gameId} onClose={() => setGameId(null)} onYear={openYear} />}
     </>
   )

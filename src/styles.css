@@ -242,3 +242,6 @@ button.brand:hover h1 { text-shadow: 0 0 22px rgba(var(--accent-rgb), .5); }
 .home-goty strong { font-size: 14.5px; line-height: 1.2; }
 .home-go { margin-top: auto; font-weight: 700; color: var(--gold); }
 .compare-card { background: linear-gradient(135deg, rgba(255,122,217,.12), rgba(124,140,255,.12)); border-style: dashed; }
+
+footer a { color: var(--gold); text-decoration: none; font-weight: 600; }
+footer a:hover { text-decoration: underline; }
