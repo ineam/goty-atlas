@@ -123,7 +123,9 @@ npm run build      # static site in dist/
 ```bash
 npm run data           # every show
 npm run data:tga       # or data:gj · data:gdc · data:steam
-npm run covers         # fill missing covers from Steam / Wikidata / Wikipedia / iTunes
+npm run covers         # fill missing covers from Steam / Wikidata / Wikipedia / iTunes (and align duplicates)
+npm run covers:align   # make every game use one single cover everywhere
+npm run check:covers   # CI health check: one cover per game, few gaps
 ```
 
 Results are cached in `scripts/.cache.json` (git-ignored). A full rebuild takes 30+ minutes.

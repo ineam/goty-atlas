@@ -27,6 +27,7 @@ jobs:
       - run: npm run i18n:check
       - run: npm run test:detect
       - run: npm run a11y:contrast
+      - run: npm run check:covers
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -41,5 +42,6 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
 
 

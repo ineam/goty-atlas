@@ -1,4 +1,5 @@
 import { cache, saveCache, coversByTitles } from './covers.mjs'
+import { looksLikeJunk } from './lib/cover-quality.mjs'
 import { gameId } from './lib/common.mjs'
 
 const UA = { 'User-Agent': 'GameAwardsExplorer/1.0 (personal project)' }
@@ -112,6 +113,24 @@ async function wikipedia(title) {
 }
 
 const ALIASES = {
+  'Gears of War 3': 'Gears of War 3',
+  'NHL 12': 'NHL 12',
+  'Tiger Woods PGA Tour 13': 'Tiger Woods PGA Tour 13',
+  'FIFA Street': 'FIFA Street (2012 video game)',
+  'FIFA Soccer 13': 'FIFA 13',
+  'Monster Hunter 3 Ultimate': 'Monster Hunter 3 Ultimate',
+  'Animal Crossing: New Leaf': 'Animal Crossing: New Leaf',
+  'Game of Thrones A Telltale Games Series': 'Game of Thrones (2014 video game)',
+  'God of War III: Remastered': 'God of War III Remastered',
+  'Xenoblade Chronicles 3D': 'Xenoblade Chronicles 3D',
+  'Tales from the Borderlands: A Telltale Game Series': 'Tales from the Borderlands',
+  'Gravity Rush Remastered': 'Gravity Rush Remastered',
+  'Snipperclips - Cut it out, together!': 'Snipperclips',
+  'Yakuza 0': 'Yakuza 0',
+  'DOOM Eternal: The Ancient Gods - Part Two': 'Doom Eternal',
+  'DAVE THE DIVER - In the Jungle Content Pack': 'Dave the Diver',
+  'Trails in the Sky 2nd Chapter': 'The Legend of Heroes: Trails in the Sky SC',
+  'Johann Sebastian Joust': 'Johann Sebastian Joust',
   'Pokemon Sun': 'Pokémon Sun and Moon',
   'Pokemon X': 'Pokémon X and Y',
   'Pokemon Sword + Pokemon Sword Expansion Pass': 'Pokémon Sword and Shield',
@@ -138,7 +157,7 @@ async function alias(title) {
   return res.get(a) || null
 }
 
-export const SOURCES = { alias, steam, wikidata, wikipedia, itunes }
+export const SOURCES = { alias, steam, wikipedia, wikidata, itunes }
 
 /** Tries each open source in turn. Results (including misses) are cached per title. */
 export async function findExtraCover(title, { retryMisses = false } = {}) {
@@ -148,7 +167,7 @@ export async function findExtraCover(title, { retryMisses = false } = {}) {
   for (const [name, fn] of Object.entries(SOURCES)) {
     const url = await fn(title)
     await delay(150)
-    if (url) return (cache.extra[title] = { url, source: name })
+    if (url && !looksLikeJunk(title, url)) return (cache.extra[title] = { url, source: name })
   }
   return (cache.extra[title] = { url: null, source: null })
 }

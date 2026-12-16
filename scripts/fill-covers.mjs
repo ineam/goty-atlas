@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import { SKIP } from './lib/common.mjs'
 import { findExtraCover, saveCache } from './extra-covers.mjs'
 import { pool } from './covers.mjs'
+import { canonicalizeCovers } from './lib/canonical.mjs'
 
 const SHOWS = ['tga', 'goldenjoystick', 'gdc', 'steam']
 const files = Object.fromEntries(SHOWS.map((s) => [s, `src/data/${s}.json`]))
@@ -76,11 +77,13 @@ await pool([...missing.entries()], 3, async ([id, title]) => {
 console.log('\nfilled by source:', sourceCount)
 saveCache()
 
-// 4. write back
+// 4. one cover per game, everywhere, then write back
 for (const s of SHOWS) {
   for (const it of items(data[s])) if (!it.cover && best.has(it.id)) it.cover = best.get(it.id)
-  fs.writeFileSync(files[s], JSON.stringify(data[s]))
 }
+const canon = canonicalizeCovers(data)
+console.log(`canonicalised covers: ${canon.conflicts.length} games had several covers, ${canon.updated} occurrences aligned`)
+for (const s of SHOWS) fs.writeFileSync(files[s], JSON.stringify(data[s]))
 
 const still = [...missing.entries()].filter(([id]) => !best.has(id)).map(([, t]) => t)
 fs.writeFileSync('scripts/cover-audit.json', JSON.stringify({ stillMissing: still }, null, 2))

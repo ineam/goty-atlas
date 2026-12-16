@@ -124,7 +124,7 @@ export async function enrichGoldenJoystick(years) {
         const h = headings.get(norm(l)) ?? headings.get(aliases[norm(l)] ?? '')
         if (h && l.length < 60) { cur = []; lists.set(h, cur); continue }
         if (!cur) continue
-        if (l.length > 70 || /image credit|weekly digests|newsletter|vote|read more|©/i.test(l)) { if (cur.length) cur = null; continue }
+        if (l.length > 70 || /image credit|weekly digests|newsletter|vote|read more|©|^categories$|^pc gaming$/i.test(l)) { if (cur.length) cur = null; continue }
         if (cur.length < 14) cur.push(l)
       }
       let filled = 0

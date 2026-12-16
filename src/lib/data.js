@@ -18,16 +18,18 @@ export function buildShow(def) {
       ;[c.winner, ...c.nominees].forEach((it, i) => {
         let g = map.get(it.id)
         if (!g) {
-          g = { id: it.id, title: it.title, cover: null, entries: [] }
+          g = { id: it.id, title: it.title, cover: null, covers: new Map(), entries: [] }
           map.set(it.id, g)
         }
-        if (!g.cover && it.cover) g.cover = it.cover
+        if (it.cover) g.covers.set(it.cover, (g.covers.get(it.cover) || 0) + 1)
         g.entries.push({ year: y.year, cat: c.name, group: c.group, won: i === 0 })
       })
     }
   }
-  const games = [...map.values()].map((g) => ({
+  const games = [...map.values()].map(({ covers, ...g }) => ({
     ...g,
+    // one cover per game: the most used one, so every view agrees
+    cover: [...covers.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null,
     wins: g.entries.filter((e) => e.won).length,
     noms: g.entries.length,
     firstYear: Math.min(...g.entries.map((e) => e.year)),
@@ -53,6 +55,6 @@ export function buildShow(def) {
   return show
 }
 
-export const coverOf = (it, show) => it.cover || show.gameById.get(it.id)?.cover || null
+export const coverOf = (it, show) => show.gameById.get(it.id)?.cover ?? it.cover ?? null
 export const gotyOf = (show, year) => show.years.find((y) => y.year === year)?.categories.find((c) => c.group === 'goty')
 export const yearHasNominees = (show, year) => show.nomineeYears.includes(year)

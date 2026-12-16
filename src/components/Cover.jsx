@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 const hash = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7)
 
 export default function Cover({ title, src, className = '', onClick }) {
   const [failed, setFailed] = useState(false)
+  useEffect(() => setFailed(false), [src])
   const bg = useMemo(() => {
     const h = hash(title) % 360
     return `linear-gradient(145deg, hsl(${h} 55% 28%), hsl(${(h + 50) % 360} 60% 14%))`

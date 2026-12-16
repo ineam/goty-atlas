@@ -42,7 +42,7 @@ export const gotyMatrix = (() => {
     const cells = Object.fromEntries(
       shows.map((s) => {
         const c = gotyOfYear(s, year)
-        return [s.id, c ? { id: c.winner.id, title: c.winner.title, cover: c.winner.cover || s.gameById.get(c.winner.id)?.cover || null, cat: c.name } : null]
+        return [s.id, c ? { id: c.winner.id, title: c.winner.title, cover: index.get(c.winner.id)?.cover ?? s.gameById.get(c.winner.id)?.cover ?? c.winner.cover ?? null, cat: c.name } : null]
       }),
     )
     const counts = {}

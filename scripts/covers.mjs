@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { words } from './lib/cover-quality.mjs'
 
 const UA = { 'User-Agent': 'GameAwardsExplorer/1.0 (personal project)' }
 const CACHE = path.resolve('scripts/.cache.json')
@@ -7,6 +8,7 @@ export const cache = fs.existsSync(CACHE) ? JSON.parse(fs.readFileSync(CACHE, 'u
 export const saveCache = () => fs.writeFileSync(CACHE, JSON.stringify(cache))
 
 const slugKey = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+const squashWords = (t) => words(t).join('')
 
 export async function api(params) {
   const url = 'https://en.wikipedia.org/w/api.php?' + new URLSearchParams({ format: 'json', origin: '*', ...params })
@@ -36,10 +38,12 @@ export async function searchTitle(title) {
   if (title in cache.search) return cache.search[title]
   const j = await api({ action: 'query', list: 'search', srsearch: title + ' video game', srlimit: '3', srnamespace: '0' })
   if (!j) return null
-  const first = slugKey(title).split(' ').filter((w) => w.length > 2)[0]
+  const need = words(title.replace(/\s*\(.*?\)\s*/g, ' '))
   let found = null
   for (const p of j?.query?.search || []) {
-    if (!first || slugKey(p.title).includes(first)) {
+    // every meaningful word AND number of the title must be in the article title ("Dark Souls II" ≠ "Dark Souls")
+    const have = squashWords(p.title.replace(/\s*\(.*?\)\s*/g, ' '))
+    if (need.length && need.every((w) => have.includes(w))) {
       found = p.title
       break
     }

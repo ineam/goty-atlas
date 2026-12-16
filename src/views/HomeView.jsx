@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import Cover from '../components/Cover.jsx'
 import { SHOWS } from '../lib/shows.js'
-import { buildShow, gotyOf } from '../lib/data.js'
+import { buildShow, gotyOf, coverOf } from '../lib/data.js'
 import { crossGames } from '../lib/compare.js'
 import { useI18n } from '../i18n/index.jsx'
 
@@ -22,7 +22,7 @@ export default function HomeView({ onOpen }) {
         {shows.map((s, i) => {
           const last = s.years[s.years.length - 1]
           const goty = gotyOf(s, last.year)
-          const cover = goty ? goty.winner.cover || s.gameById.get(goty.winner.id)?.cover : null
+          const cover = goty ? coverOf(goty.winner, s) : null
           return (
             <motion.button
               key={s.id}
