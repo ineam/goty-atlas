@@ -5,7 +5,7 @@ export const GROUPS = [
   [/playstation|xbox|nintendo|gamecube|\bwii\b|\bsega\b|\bamiga\b|spectrum|commodore|atari|\bpsp\b|\bds\b|steam deck/i, 'platform', 'Platform Awards'],
   [/critics.? choice|editor.?s|developers.? choice/i, 'critics', "Critics' & Editors' Choice"],
   [/game direction|game design|^best design|best gameplay/i, 'direction', 'Game Direction & Design'],
-  [/narrative|storytelling|best writing|story-rich|choices matter/i, 'narrative', 'Narrative'],
+  [/narrative|storytelling|best writing|story-rich/i, 'narrative', 'Narrative'],
   [/art direction|visual design|visual art|artistic|best graphics|best visual|best looking game|visual style|environment/i, 'art', 'Art & Visuals'],
   [/score|music|soundtrack/i, 'music', 'Score & Music'],
   [/audio|sound design|best sounding/i, 'audio', 'Audio Design'],

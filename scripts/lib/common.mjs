@@ -8,7 +8,7 @@ export const UA = { 'User-Agent': 'GameAwardsExplorer/1.0 (personal project)' }
 export const SKIP = new RegExp(
   [
     'performance', 'performer', 'actor', 'actress', 'creator', 'streamer', 'personality', 'athlete', '\\bplayer\\b(?!.s voice)',
-    'coach', 'team', 'host', 'event', 'moment', 'trending', 'icon', 'citizen', 'developer of the year', 'studio of the year',
+    'coach', '\\bteam\\b', '\\bhost\\b', '\\bevent\\b', 'moment', 'trending', '\\bicon\\b', 'citizen', 'developer of the year', 'studio of the year',
     'publisher', 'student', 'hardware', 'company', 'magazine', 'website', 'lifetime', 'contribution', 'ambassador',
     'pioneer', 'breakthrough', 'newcomer', 'person', 'special', 'best developer', 'maverick', 'ceremony',
     'software house', 'retailer', 'writer', 'pages', 'scoop', 'character', '^(hero|villain) of', 'youtube', 'trailer',
