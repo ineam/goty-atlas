@@ -16,7 +16,7 @@ npm run build    # static site in dist/
 - **Categories** – one category type across all years as a timeline.
 - **Games** – searchable poster wall with wins / nominations; click for the full history.
 - **Leaderboard** – most wins, most nominations, never-won, biggest sweep of each year.
-- **Compare** – Game of the Year agreement matrix across shows and games honoured at several shows.
+- **Main menu** – landing screen with a card per show; **Compare** is the 5th entry of the menu (Game of the Year agreement matrix across shows and games honoured at several shows).
 
 ## Data
 
@@ -29,7 +29,7 @@ Datasets live in `src/data/*.json` (committed, so the app runs right after cloni
 | GDC Awards | 2001–2026 winners; nominees 2017–2026 | Wikipedia |
 | Steam Awards | 2016–2025, winners + nominees | Wikipedia |
 
-Cover art comes from Wikipedia / Wikimedia Commons.
+Cover art comes from Wikipedia / Wikimedia Commons, with fallbacks to the Steam store, Wikidata and the Apple iTunes Search API (pm run covers).
 
 Rebuild the data (slow – it queries Wikipedia politely, one batch at a time):
 
